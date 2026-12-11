@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#1B5E3B"/>
+<title>Agaze Pro · መመሪያ</title>
+<style>
+:root{
+  --bg:#f3f6f4;--surface:#fff;--ink:#111827;--muted:#6b7280;
+  --leather:#1B5E3B;--good:#15803d;--line:#e5ebe7;
+  --pink:#e8f5e9;--green:#dcfce7;--purple:#e8f5e9;--yellow:#f0fdf4;
+  --spot:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100dvh;
+  padding-bottom:78px;-webkit-tap-highlight-color:transparent;
+}
+body.guided{overflow-x:hidden}
+.hidden{display:none!important}
+.header{
+  background:var(--leather);color:#fff;
+  padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top,0px));
+}
+.header .hi{font-size:18px;font-weight:700}
+.header .biz{font-size:13px;opacity:.88;margin-top:2px}
+.header .lic{font-size:12px;opacity:.75;margin-top:6px}
+.demo-banner{
+  background:#fff7ed;color:#9a3412;font-size:12px;font-weight:650;
+  text-align:center;padding:6px 10px;border-bottom:1px solid #fed7aa;
+}
+.screen{padding:14px;max-width:560px;margin:0 auto}
+@media(min-width:700px){.screen{max-width:720px;padding:20px 24px}}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:14px;
+}
+.stat-icon{
+  width:36px;height:36px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:16px;margin-bottom:8px;
+}
+.icon-pink{background:var(--pink)}.icon-green{background:var(--green)}
+.icon-purple{background:var(--purple)}.icon-yellow{background:var(--yellow)}
+.stat-card .num{font-size:20px;font-weight:700}
+.stat-card .lbl{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
+.stat-card.profit .num{color:var(--good)}
+.card{
+  background:var(--surface);border-radius:14px;padding:16px;margin-bottom:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+h2{font-size:17px;margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,select{
+  width:100%;padding:12px 14px;border:1.5px solid var(--line);
+  border-radius:10px;font-size:16px;background:#fff;outline:none;
+}
+input:focus{border-color:var(--leather)}
+button{
+  width:100%;padding:14px;border:none;border-radius:12px;
+  font-size:16px;font-weight:650;cursor:pointer;margin-top:10px;
+}
+.btn-primary{background:var(--leather);color:#fff}
+.btn-secondary{background:#e8f0eb;color:var(--leather)}
+.btn-sm{width:auto;padding:6px 10px;font-size:12px;margin:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.photo-row{display:flex;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.photo-prev{
+  width:72px;height:72px;border-radius:12px;border:1.5px solid var(--line);
+  background:#f3f4f6;display:flex;align-items:center;justify-content:center;
+  font-size:28px;overflow:hidden;object-fit:cover;
+}
+.photo-prev img{width:100%;height:100%;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:12px;font-weight:600;line-height:1.2}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+.prod-pick{
+  display:flex;align-items:center;gap:12px;padding:12px;
+  border:1px solid var(--line);border-radius:10px;margin-bottom:8px;
+  cursor:pointer;background:#fff;
+}
+.prod-pick:active{background:#e8f0eb}
+.prod-pick .pp-thumb{
+  width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;
+  background:#e8f0eb;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.prod-pick .pp-thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.cart-line{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
+  padding:12px 0;border-bottom:1px solid var(--line);gap:8px;font-size:13px;
+}
+.cart-field{flex:1;min-width:72px}
+.cart-field label{font-size:12px;margin:0 0 4px}
+.cart-field input{padding:10px 12px}
+.chip{
+  display:inline-block;background:#e8f0eb;color:var(--leather);
+  padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;
+}
+nav.bottom{
+  position:fixed;bottom:0;left:0;right:0;background:var(--surface);
+  border-top:1px solid var(--line);display:flex;max-width:560px;margin:0 auto;
+  z-index:40;padding-bottom:env(safe-area-inset-bottom,0);
+}
+@media(min-width:700px){nav.bottom{max-width:720px}}
+nav.bottom button{
+  flex:1;background:none;margin:0;padding:8px 0 6px;font-size:12px;
+  font-weight:600;color:var(--muted);display:flex;flex-direction:column;
+  align-items:center;gap:2px;border-radius:0;width:auto;
+}
+nav.bottom button .ico{font-size:18px}
+nav.bottom button.on{color:var(--leather)}
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:#0f172a;color:#fff;padding:11px 16px;border-radius:10px;
+  font-size:13px;z-index:200;max-width:90%;text-align:center;opacity:0;
+  pointer-events:none;transition:opacity .2s;
+}
+.toast.show{opacity:1}
+/* Guide overlay */
+#guideVeil{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(8,18,12,.72);
+  pointer-events:none;
+}
+.target{
+  position:relative!important;z-index:101!important;
+  outline:3px solid var(--spot)!important;outline-offset:3px;
+  box-shadow:0 4px 28px rgba(0,0,0,.3), 0 0 0 6px rgba(245,158,11,.45)!important;
+  border-radius:12px;
+  filter:none!important;
+}
+button.target.btn-primary, .btn-primary.target{
+  background:var(--leather)!important;
+  color:#fff!important;
+}
+nav.bottom{z-index:105}
+body.guided nav.bottom{z-index:105}
+nav.bottom button.target{
+  background:#fff!important;
+  color:var(--leather)!important;
+  border-radius:12px;
+  z-index:106!important;
+  box-shadow:0 0 0 6px rgba(245,158,11,.45)!important;
+}
+/* Cards/inputs that are targeted stay readable */
+.stat-card.target, .card .target, input.target, .photo-row.target, #pickList.target, [data-step].target{
+  background:#fff;
+}
+#guideCard{
+  position:fixed;z-index:110;left:12px;right:12px;
+  top:calc(14px + env(safe-area-inset-top));bottom:auto;
+  width:min(380px,calc(100% - 24px));margin:0 auto;
+  max-height:24vh;overflow:auto;overscroll-behavior:contain;
+  background:#fff;
+  border:1px solid #d4e3d8;border-radius:13px;
+  padding:8px 10px;box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+#guideCard .eyebrow{font-size:10px;color:var(--leather);font-weight:800;letter-spacing:.03em}
+#guideCard h3{font-size:13px;margin:3px 0;color:#173e2a;line-height:1.25}
+#guideCard p{font-size:12px;line-height:1.35;color:#53645a;margin:0 0 6px}
+.progress{height:3px;background:#e5eee7;border-radius:20px;overflow:hidden;margin:5px 0 6px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ffc45b);border-radius:20px;transition:width .25s}
+.g-actions{display:flex;gap:6px}
+.g-actions button{
+  flex:1;margin:0;padding:7px;border-radius:9px;font-size:12px;font-weight:700;
+}
+.g-actions .skip{background:#eaf2ec;color:#315a40}
+.g-actions .next{background:var(--leather);color:#fff}
+/* Receipt */
+.receipt-shade{
+  position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:150;
+  display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;
+}
+.receipt-card{
+  width:min(100%,400px);background:#fff;border-radius:16px;padding:22px 18px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;
+}
+.receipt-card .biz{text-align:center;font-size:18px;font-weight:800;color:var(--leather)}
+.receipt-card .thanks{text-align:center;margin-top:14px;font-size:12px;line-height:1.45}
+.receipt-card .line{border-top:1px dashed #999;margin:10px 0}
+.receipt-card .row{display:flex;justify-content:space-between;margin:4px 0}
+</style>
+</head>
+<body>
+<div id="guideVeil" class="hidden"></div>
+<div class="demo-banner">📘 የሙከራ መመሪያ · እውነተኛ መረጃዎ አይቀመጥም (Demo only)</div>
+
+<div class="header">
+  <div class="hi">ሰላም፣ Importer 👋</div>
+  <div class="biz">Agaze Demo · አስመጪ</div>
+  <div class="lic">የሙከራ መለያ · የደንበኝነት ጊዜ ምሳሌ</div>
+</div>
+
+<!-- HOME -->
+<div id="view-home" class="screen">
+  <div class="stat-grid">
+    <div class="stat-card" data-step="h0"><div class="stat-icon icon-pink">👜</div><div class="num" id="st-qty">0</div><div class="lbl">ዛሬ የተሸጡ ጠቅላላ ካርቶኖች</div></div>
+    <div class="stat-card" data-step="h1"><div class="stat-icon icon-green">💵</div><div class="num" id="st-sales">0</div><div class="lbl">የዛሬ ጠቅላላ ሽያጭ (ብር)</div></div>
+    <div class="stat-card" data-step="h2"><div class="stat-icon icon-green">✅</div><div class="num" id="st-paid">0</div><div class="lbl">ዛሬ የተከፈለ (ጥሬ/ባንክ)</div></div>
+    <div class="stat-card" data-step="h3"><div class="stat-icon icon-pink">🧾</div><div class="num" id="st-credit">0</div><div class="lbl">የዛሬ ዱቤ</div></div>
+    <div class="stat-card profit" data-step="h4"><div class="stat-icon icon-purple">📈</div><div class="num" id="st-profit">0</div><div class="lbl">የዛሬ ትርፍ (ብር)</div></div>
+    <div class="stat-card profit" data-step="h5"><div class="stat-icon icon-yellow">💰</div><div class="num" id="st-month">0</div><div class="lbl">የዚህ ወር ትርፍ (ብር)</div></div>
+  </div>
+</div>
+
+<!-- STOCK -->
+<div id="view-stock" class="screen hidden">
+  <div class="stat-grid" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:12px">
+    <div class="stat-card"><div class="stat-icon icon-pink">📦</div><div class="num" id="sk-items">0</div><div class="lbl">ጠቅላላ የዕቃ ዓይነት</div></div>
+    <div class="stat-card"><div class="stat-icon icon-green">🔢</div><div class="num" id="sk-units">0</div><div class="lbl">ጠቅላላ ካርቶን</div></div>
+    <div class="stat-card profit"><div class="stat-icon icon-yellow">💰</div><div class="num" id="sk-value">0</div><div class="lbl">ጠቅላላ የክምችት ዋጋ</div></div>
+  </div>
+  <div class="card">
+    <h2>ወደ ክምችት ጨምር</h2>
+    <label data-step="code">የጫማ ኮድ *</label>
+    <input id="p-code" data-step="code-input" autocomplete="off" placeholder="ለምሳሌ 789"/>
+    <label>የዕቃ ፎቶ (አማራጭ)</label>
+    <div class="photo-row" data-step="photo">
+      <div class="photo-prev" id="p-prev">📷</div>
+      <div style="flex:1;min-width:140px">
+        <input type="file" id="p-photo" accept="image/*" style="font-size:13px"/>
+        <button type="button" class="btn-secondary btn-sm" style="margin-top:6px" onclick="clearPhoto()">ፎቶ አስወግድ</button>
+      </div>
+    </div>
+    <div class="row2">
+      <div data-step="cartons">
+        <label>የሚጨመሩ ካርቶኖች *</label>
+        <input id="p-cartons" type="number" min="1" inputmode="numeric"/>
+      </div>
+      <div data-step="ppc">
+        <label>በአንድ ካርቶን ውስጥ ያሉ ጥንዶች *</label>
+        <input id="p-ppc" type="number" min="1" inputmode="numeric"/>
+      </div>
+    </div>
+    <div data-step="cost">
+      <label>የአንድ ጥንድ ዋጋ (ብር)</label>
+      <input id="p-cost" inputmode="decimal" placeholder=""/>
+    </div>
+    <button type="button" class="btn-primary" data-step="saveStock" onclick="saveStock()">ወደ ክምችት አስቀምጥ</button>
+  </div>
+  <div class="card">
+    <input type="search" id="stock-search" placeholder="ፈልግ…" oninput="renderStock()" style="margin-bottom:10px"/>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th></th><th>ኮድ</th><th>ጠቅላላ<br>ካርቶን</th><th>ጥንድ/<br>ካርቶን</th>
+            <th>ጠቅላላ<br>ጥንድ</th><th>ዋጋ</th><th>ጠቅላላ<br>ዋጋ</th>
+          </tr>
+        </thead>
+        <tbody id="stock-body"></tbody>
+      </table>
+    </div>
+    <p class="empty hidden" id="stock-empty">እስካሁን ዕቃ የለም — ከላይ ይጨምሩ</p>
+  </div>
+</div>
+
+<!-- SELL -->
+<div id="view-sell" class="screen hidden">
+  <div class="card">
+    <label data-step="customer">የደንበኛ ስም (ባዶ = አልፎ አልፎ)</label>
+    <input id="s-customer" data-step="customer-input" autocomplete="off" placeholder="ለምሳሌ አብዱ"/>
+  </div>
+  <div class="card">
+    <h2>ትዕዛዝ <span class="chip" id="cart-count">0</span></h2>
+    <div id="cart-box"><p class="empty">ከታች ዕቃ ይምረጡ</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700">
+      <span>ጠቅላላ</span><span id="cart-total">0 ብር</span>
+    </div>
+    <button type="button" class="btn-primary" data-step="completeSale" onclick="completeSale()">ሽያጭ ጨርስ</button>
+  </div>
+  <div class="card">
+    <p class="empty" style="padding:0 0 8px;text-align:left">ዕቃ ወደ ትዕዛዝ ለመጨመር ይንኩ</p>
+    <div id="sell-list" data-step="pickList"></div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="view-history" class="screen hidden">
+  <div class="card">
+    <input type="search" id="hist-search" placeholder="ፈልግ…" oninput="renderHistory()" style="margin-bottom:10px"/>
+    <div style="overflow-x:auto" data-step="historyTable">
+      <table>
+        <thead>
+          <tr>
+            <th>ቀን</th><th>ደንበኛ</th><th>ኮድ</th><th>ካርቶን</th>
+            <th>ጥንዶች</th><th>ዋጋ</th><th>ጠቅላላ</th><th>ትርፍ</th>
+          </tr>
+        </thead>
+        <tbody id="hist-body"></tbody>
+      </table>
+    </div>
+    <p class="empty hidden" id="hist-empty">እስካሁን ሽያጭ የለም</p>
+  </div>
+</div>
+
+<!-- MORE (simple) -->
+<div id="view-more" class="screen hidden">
+  <div class="card">
+    <h2>ተጨማሪ</h2>
+    <p style="font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:12px">
+      ይህ የሙከራ መመሪያ ብቻ ነው። እውነተኛው Agaze Pro መተግበሪያ ክሬዲት፣ ሪፖርት፣ ሰራተኛ እና ሌሎችንም ያካትታል።
+    </p>
+    <button type="button" class="btn-secondary" onclick="restartTour()">መመሪያውን እንደገና ጀምር</button>
+  </div>
+</div>
+
+<nav class="bottom">
+  <button type="button" class="on" data-v="home" data-step="nav-home" onclick="nav('home')"><span class="ico">🏠</span>መነሻ</button>
+  <button type="button" data-v="stock" data-step="nav-stock" onclick="nav('stock')"><span class="ico">📦</span>ክምችት</button>
+  <button type="button" data-v="sell" data-step="nav-sell" onclick="nav('sell')"><span class="ico">🛒</span>ሽያጭ</button>
+  <button type="button" data-v="history" data-step="nav-history" onclick="nav('history')"><span class="ico">📋</span>ታሪክ</button>
+  <button type="button" data-v="more" data-step="nav-more" onclick="nav('more')"><span class="ico">⋯</span>ተጨማሪ</button>
+</nav>
+
+<div id="guideCard" class="hidden">
+  <div class="eyebrow" id="g-step">✨ የአጋዥ መመሪያ · 1 / 1</div>
+  <div class="progress"><span id="g-progress" style="width:0%"></span></div>
+  <h3 id="g-title">ርዕስ</h3>
+  <p id="g-text">መግለጫ</p>
+  <div class="g-actions">
+    <button type="button" class="skip" onclick="skipTour()">ዝለል</button>
+    <button type="button" class="next" id="g-next" onclick="nextStep()">ቀጣይ</button>
+  </div>
+</div>
+
+<div id="receiptShade" class="receipt-shade hidden" onclick="if(event.target===this)closeReceipt()">
+  <div class="receipt-card" id="receiptPaper" data-step="receipt"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Demo-only storage — never touches real Agaze Firebase */
+const DEMO = { products: [], sales: [], photo: null };
+let audioCtx = null;
+
+function money(n){
+  n = Number(n||0);
+  return n.toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function tapSound(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(740, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime+.07);
+    g.gain.setValueAtTime(.0001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.05, audioCtx.currentTime+.008);
+    g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime+.1);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+.11);
+  }catch(e){}
+}
+// Browser vibration is optional; iOS Safari generally does not expose this API.
+// The existing click sound remains the feedback fallback when vibration is unavailable.
+function vibrateIfSupported(pattern){
+  if(typeof navigator!=='undefined' && typeof navigator.vibrate==='function'){
+    try{return navigator.vibrate(pattern)}catch(e){}
+  }
+  return false;
+}
+document.addEventListener('click', e=>{
+  if(e.target.closest('button,.prod-pick,[data-step]')) tapSound();
+});
+
+function nav(v){
+  ['home','stock','sell','history','more'].forEach(x=>{
+    const el=document.getElementById('view-'+x);
+    if(el) el.classList.toggle('hidden', x!==v);
+  });
+  document.querySelectorAll('nav.bottom button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.v===v);
+  });
+  if(v==='stock') renderStock();
+  if(v==='sell'){ renderStock(); renderCart(); }
+  if(v==='history') renderHistory();
+  if(v==='home') refreshHome();
+}
+
+function clearPhoto(){
+  DEMO.photo=null;
+  document.getElementById('p-photo').value='';
+  document.getElementById('p-prev').textContent='📷';
+}
+document.getElementById('p-photo').addEventListener('change', e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f){clearPhoto();return;}
+  const r=new FileReader();
+  r.onload=()=>{ DEMO.photo=r.result; document.getElementById('p-prev').innerHTML='<img src="'+r.result+'" alt=""/>'; };
+  r.readAsDataURL(f);
+});
+
+function saveStock(){
+  const code=(document.getElementById('p-code').value||'').trim().toUpperCase();
+  const cartons=Number(document.getElementById('p-cartons').value)||0;
+  const ppc=Number(document.getElementById('p-ppc').value)||0;
+  const costRaw=(document.getElementById('p-cost').value||'').trim().replace(/,/g,'');
+  const cost=costRaw===''?null:Number(costRaw);
+  if(!code){toast('ኮድ ያስገቡ');return;}
+  if(cartons<1||ppc<1){toast('ካርቶንና ጥንድ/ካርቶን ያስገቡ');return;}
+  if(costRaw!==''&&(isNaN(cost)||cost<0)){toast('ትክክለኛ የወጪ ዋጋ ወይም ባዶ');return;}
+  const qty=cartons*ppc;
+  let p=DEMO.products.find(x=>x.code===code);
+  if(p){
+    const oldQty=Number(p.qty)||0;
+    p.cartons=(Number(p.cartons)||0)+cartons;
+    p.qty=oldQty+qty;
+    p.pairsPerCarton=ppc;
+    if(cost!=null){
+      if(oldQty<=0||p.cost==null) p.cost=cost;
+      else p.cost=(Number(p.cost)+cost)/2;
+    }
+    if(DEMO.photo) p.photo=DEMO.photo;
+  }else{
+    DEMO.products.push({
+      code, cartons, pairsPerCarton:ppc, qty, cost, photo:DEMO.photo||'',
+      addedAt:Date.now()
+    });
+  }
+  document.getElementById('p-code').value='';
+  document.getElementById('p-cartons').value='';
+  document.getElementById('p-ppc').value='';
+  document.getElementById('p-cost').value='';
+  clearPhoto();
+  renderStock();
+  refreshHome();
+  toast('ወደ ክምችት ተቀመጠ');
+  vibrateIfSupported(30)
+  /* auto-advance tour if on save step */
+  if(window._tourOn && steps[idx] && steps[idx].target==='saveStock'){
+    setTimeout(()=>nextStep(true), 400);
+  }
+}
+
+function renderStock(){
+  const q=(document.getElementById('stock-search').value||'').trim().toLowerCase();
+  let list=DEMO.products.slice().sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
+  if(q) list=list.filter(p=>(p.code||'').toLowerCase().includes(q));
+  document.getElementById('sk-items').textContent=DEMO.products.length;
+  document.getElementById('sk-units').textContent=DEMO.products.reduce((n,p)=>n+(Number(p.cartons)||0),0);
+  const val=DEMO.products.reduce((n,p)=>{
+    if(p.cost==null||p.cost==='') return n;
+    return n+(Number(p.qty)||0)*Number(p.cost);
+  },0);
+  document.getElementById('sk-value').textContent=money(val);
+  const body=document.getElementById('stock-body');
+  const empty=document.getElementById('stock-empty');
+  if(!list.length){ body.innerHTML=''; empty.classList.remove('hidden'); }
+  else{
+    empty.classList.add('hidden');
+    body.innerHTML=list.map(p=>{
+      const img=p.photo?`<img class="pp-thumb" src="${p.photo}" alt="" style="width:40px;height:40px;border-radius:8px;object-fit:cover"/>`:'📦';
+      const cost=p.cost==null||p.cost===''?'—':money(p.cost);
+      const tc=p.cost==null||p.cost===''?'—':money((Number(p.qty)||0)*Number(p.cost));
+      return `<tr><td>${img}</td><td>${p.code}</td><td>${p.cartons||0}</td><td>${p.pairsPerCarton||0}</td><td>${p.qty||0}</td><td>${cost}</td><td>${tc}</td></tr>`;
+    }).join('');
+  }
+  /* sell pick list */
+  const sell=document.getElementById('sell-list');
+  if(sell){
+    if(!DEMO.products.length) sell.innerHTML='<p class="empty">መጀመሪያ ወደ ክምችት ዕቃ ያስገቡ</p>';
+    else sell.innerHTML=DEMO.products.filter(p=>(Number(p.qty)||0)>0).map(p=>{
+      const thumb=p.photo?`<div class="pp-thumb"><img src="${p.photo}" alt=""/></div>`:`<div class="pp-thumb">📦</div>`;
+      return `<div class="prod-pick" data-step="pick-${p.code}" onclick="addToCart('${p.code}')">${thumb}<div class="pp-body"><b style="color:var(--leather)">${p.code}</b><div style="font-size:12px;color:var(--muted)">${p.cartons||0} ካርቶን · ${p.qty||0} ጥንዶች</div></div><span style="margin-left:auto;font-size:20px;color:var(--leather)">＋</span></div>`;
+    }).join('')||'<p class="empty">ክምችት ባዶ ነው</p>';
+  }
+}
+
+let cart=[];
+function addToCart(code){
+  const p=DEMO.products.find(x=>x.code===code);
+  if(!p||!(Number(p.qty)>0)){toast('ክምችት የለም');return;}
+  const line=cart.find(x=>x.code===code);
+  if(line) line.cartons=Math.min((line.cartons||0)+1, Math.floor((Number(p.qty)||0)/(Number(p.pairsPerCarton)||1)));
+  else cart.push({code, cartons:1, ppc:Number(p.pairsPerCarton)||1, price:'', maxCartons:Math.floor((Number(p.qty)||0)/(Number(p.pairsPerCarton)||1))});
+  renderCart();
+  vibrateIfSupported(20)
+  if(window._tourOn && steps[idx] && steps[idx].id==='pick-product'){
+    setTimeout(()=>nextStep(true), 350);
+  }
+}
+function updateCart(i, key, val){
+  if(!cart[i]) return;
+  if(key==='cartons'){
+    cart[i].cartons=Math.max(1, Number(val)||1);
+    /* Rebuild only when cartons change (pcs total changes) */
+    renderCart(i);
+    return;
+  }
+  if(key==='price'){
+    cart[i].price=val;
+    /* Do NOT rebuild inputs — keeps keyboard open while typing */
+    const pcs=cart[i].cartons*(cart[i].ppc||1);
+    const line=pcs*(Number(cart[i].price)||0);
+    const lineEl=document.getElementById('cart-line-sum-'+i);
+    if(lineEl) lineEl.textContent=money(line)+' ብር';
+    const total=cart.reduce((a,x)=>a+(x.cartons*(x.ppc||1)*(Number(x.price)||0)),0);
+    document.getElementById('cart-total').textContent=money(total)+' ብር';
+    return;
+  }
+}
+function renderCart(keepFocusIndex){
+  document.getElementById('cart-count').textContent=cart.length;
+  const box=document.getElementById('cart-box');
+  if(!cart.length){
+    box.innerHTML='<p class="empty">ከታች ዕቃ ይምረጡ</p>';
+    document.getElementById('cart-total').textContent='0 ብር';
+    return;
+  }
+  box.innerHTML=cart.map((x,i)=>{
+    const pcs=x.cartons*(x.ppc||1);
+    const line=(pcs*(Number(x.price)||0));
+    return `<div class="cart-line" data-step="cart-line">
+      <div style="width:100%;font-weight:700;color:var(--leather)">${x.code}</div>
+      <div class="cart-field"><label>ካርቶን</label><input type="number" min="1" inputmode="numeric" value="${x.cartons}" oninput="updateCart(${i},'cartons',this.value)"/></div>
+      <div class="cart-field"><label>ጥንዶች/ካርቶን</label><input value="${x.ppc}" readonly/></div>
+      <div class="cart-field"><label>ጠቅላላ ጥንዶች</label><input id="cart-pcs-${i}" value="${pcs}" readonly/></div>
+      <div class="cart-field" data-step="price-field"><label>የአንድ ጥንድ የሽያጭ ዋጋ</label><input id="cart-price-${i}" type="text" inputmode="decimal" value="${x.price}" placeholder="ዋጋ" oninput="updateCart(${i},'price',this.value)"/></div>
+      <div class="cart-field"><label>መስመር ድምር</label><b id="cart-line-sum-${i}">${money(line)} ብር</b></div>
+    </div>`;
+  }).join('');
+  const total=cart.reduce((a,x)=>a+(x.cartons*(x.ppc||1)*(Number(x.price)||0)),0);
+  document.getElementById('cart-total').textContent=money(total)+' ብር';
+  if(keepFocusIndex!=null){
+    const el=document.getElementById('cart-price-'+keepFocusIndex);
+    if(el){ try{ el.focus(); const v=el.value; el.value=''; el.value=v; }catch(e){} }
+  }
+}
+function completeSale(){
+  if(!cart.length){toast('መጀመሪያ ዕቃ ይምረጡ');return;}
+  for(const x of cart){
+    if(!x.cartons||x.cartons<1){toast('ካርቶን ያስገቡ');return;}
+    if(x.price===''||isNaN(Number(x.price))||Number(x.price)<0){toast('ለእያንዳንዱ ዕቃ ዋጋ ያስገቡ');return;}
+    const p=DEMO.products.find(y=>y.code===x.code);
+    const need=x.cartons*(x.ppc||1);
+    if(!p||need>(Number(p.qty)||0)){toast('ክምችት በቂ አይደለም: '+x.code);return;}
+  }
+  const name=(document.getElementById('s-customer').value||'').trim()||'—';
+  const date=new Date();
+  const dateStr=date.toLocaleDateString('am-ET');
+  let totalRev=0, totalProfit=0, totalCartons=0;
+  cart.forEach(x=>{
+    const p=DEMO.products.find(y=>y.code===x.code);
+    const pcs=x.cartons*(x.ppc||1);
+    const rev=pcs*Number(x.price);
+    const cost=p&&p.cost!=null?Number(p.cost):null;
+    const profit=cost==null?null:rev-pcs*cost;
+    totalRev+=rev; totalCartons+=x.cartons;
+    if(profit!=null) totalProfit+=profit;
+    p.qty=Math.max(0,(Number(p.qty)||0)-pcs);
+    p.cartons=Math.floor(p.qty/(Number(p.pairsPerCarton)||1));
+    DEMO.sales.unshift({
+      date:dateStr, ts:Date.now(), customer:name, code:x.code,
+      cartons:x.cartons, qty:pcs, price:Number(x.price), revenue:rev,
+      profit, cost
+    });
+  });
+  const receiptItems=cart.map(x=>({
+    code:x.code, cartons:x.cartons, ppc:x.ppc,
+    pcs:x.cartons*(x.ppc||1), price:Number(x.price),
+    line:x.cartons*(x.ppc||1)*Number(x.price)
+  }));
+  cart=[];
+  document.getElementById('s-customer').value='';
+  renderCart(); renderStock(); renderHistory(); refreshHome();
+  showReceipt({name, date:dateStr, items:receiptItems, total:totalRev});
+  vibrateIfSupported([30,40,50])
+  if(window._tourOn && steps[idx] && steps[idx].target==='completeSale'){
+    setTimeout(()=>nextStep(true), 500);
+  }
+}
+
+function showReceipt(data){
+  const items=data.items.map(x=>`
+    <div style="margin:8px 0">
+      <b>${x.code}</b>
+      <div class="row"><span>${x.cartons} ካርቶን × ${x.ppc}</span><span>${x.pcs} ጥንዶች</span></div>
+      <div class="row"><span>የአንድ ዋጋ</span><span>${money(x.price)} ብር</span></div>
+      <div class="row"><span>ድምር</span><span>${money(x.line)} ብር</span></div>
+    </div>`).join('');
+  document.getElementById('receiptPaper').innerHTML=`
+    <div class="biz">AGAZE</div>
+    <div style="text-align:center;font-size:12px;color:#666;margin:4px 0 8px">ሽያጩ ተመዝግቧል ✓</div>
+    <div class="line"></div>
+    <div class="row"><span>ቀን</span><b>${data.date}</b></div>
+    <div class="row"><span>ደንበኛ</span><b>${data.name}</b></div>
+    <div class="line"></div>
+    ${items}
+    <div class="line"></div>
+    <div class="row" style="font-weight:800;font-size:15px"><span>ጠቅላላ</span><span>${money(data.total)} ብር</span></div>
+    <div class="thanks">እናመሰግናለን! ስለ መረጡን።</div>
+    <button type="button" class="btn-primary" style="margin-top:14px" onclick="closeReceipt()">ተጠናቋል</button>`;
+  document.getElementById('receiptShade').classList.remove('hidden');
+}
+function closeReceipt(){ document.getElementById('receiptShade').classList.add('hidden'); }
+
+function renderHistory(){
+  const q=(document.getElementById('hist-search').value||'').trim().toLowerCase();
+  let list=DEMO.sales.slice();
+  if(q) list=list.filter(s=>(s.code||'').toLowerCase().includes(q)||(s.customer||'').toLowerCase().includes(q));
+  const body=document.getElementById('hist-body');
+  const empty=document.getElementById('hist-empty');
+  if(!list.length){ body.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  body.innerHTML=list.map(s=>`<tr>
+    <td>${s.date}</td><td>${s.customer||'—'}</td><td>${s.code}</td>
+    <td>${s.cartons||'—'}</td><td>${s.qty}</td><td>${money(s.price)}</td>
+    <td>${money(s.revenue)}</td><td>${s.profit==null?'—':money(s.profit)}</td>
+  </tr>`).join('');
+}
+
+function refreshHome(){
+  const today=new Date().toDateString();
+  let cartons=0, sales=0, profit=0;
+  DEMO.sales.forEach(s=>{
+    if(new Date(s.ts).toDateString()!==today) return;
+    cartons+=Number(s.cartons)||0;
+    sales+=Number(s.revenue)||0;
+    if(s.profit!=null) profit+=Number(s.profit)||0;
+  });
+  document.getElementById('st-qty').textContent=cartons;
+  document.getElementById('st-sales').textContent=money(sales);
+  document.getElementById('st-paid').textContent=money(sales);
+  document.getElementById('st-credit').textContent='0';
+  document.getElementById('st-profit').textContent=money(profit);
+  document.getElementById('st-month').textContent=money(
+    DEMO.sales.reduce((n,s)=>n+(s.profit==null?0:Number(s.profit)||0),0)
+  );
+}
+
+/* ---------- Guided tour ---------- */
+const steps=[
+  {tab:'home', target:'h0', title:'መነሻ — የዛሬ ሽያጭ', text:'ይህ ሳጥን ዛሬ ምን ያህል ካርቶን እንደተሸጠ ያሳያል።'},
+  {tab:'home', target:'h1', title:'የዛሬ ጠቅላላ ሽያጭ', text:'ሁሉም የዛሬ ሽያጮች በብር እዚህ ይደመራሉ። ገቢዎን በአንድ እይታ ያውቃሉ።'},
+  {tab:'home', target:'h2', title:'የተከፈለ ገንዘብ', text:'በጥሬ ገንዘብ ወይም ባንክ የተከፈለው መጠን እዚህ ነው። ከጠቅላላ ሽያጭ ጋር ማነፃፀር ቀላል ነው።'},
+  {tab:'home', target:'h3', title:'የዛሬ ዱቤ', text:'ደንበኛ ሙሉ ካልከፈለ የቀረው ዕዳ እዚህ ይታያል። (በሙከራው ላይ 0 ነው።)'},
+  {tab:'home', target:'h4', title:'የዛሬ ትርፍ', text:'የዛሬ ከሽያጭ ያገኙት ትርፍ እዚህ ይታያል።'},
+  {tab:'home', target:'h5', title:'የወሩ ትርፍ', text:'ከዚህ ወር መጀመሪያ ጀምሮ ያለው ጠቅላላ ትርፍዎ እዚህ ይታያል።'},
+  {tab:'home', target:'nav-stock', title:'ክምችት', text:'«ክምችት»ን ይጫኑ።', clickNav:'stock'},
+  {tab:'stock', target:'code-input', title:'የጫማ ኮድ', text:'የእቃውን ኮድ ያስገቡ (ለምሳሌ 789)። ይህ ኮድ በሽያጭና በታሪክ ይታያል።', requireInput:'p-code'},
+  {tab:'stock', target:'photo', title:'የዕቃ ፎቶ', text:'የዕቃውን ፎቶ ይምረጡ (ካሜራ ወይም ማህደር)። በሽያጭ ጊዜ ዕቃውን በቀላሉ ለመለየት ይረዳል። መዝለል ከፈለጉ «ቀጣይ»ን ይጫኑ።'},
+  {tab:'stock', target:'cartons', title:'ካርቶን ብዛት', text:'ምን ያህል ካርቶን ወደ ክምችት እንደሚገባ ያስገቡ።', requireInput:'p-cartons'},
+  {tab:'stock', target:'ppc', title:'በአንድ ካርቶን ያሉ ጥንዶች', text:'በአንድ ካርቶን ውስጥ ያሉ ጥንዶች ብዛት ያስገቡ። ጠቅላላ ጥንዶች በራሱ ይሰላል።', requireInput:'p-ppc'},
+  {tab:'stock', target:'cost', title:'የወጪ ዋጋ', text:'የአንድ ጥንድ ዋጋ (ብር)። ባዶ መተው ይቻላል — ትርፍ አይሰላም።'},
+  {tab:'stock', target:'saveStock', title:'ያስቀምጡ', text:'አረንጓዴውን «ወደ ክምችት አስቀምጥ» ቁልፍ ይጫኑ። ዕቃው ከታች ባለው ሰንጠረዥ ይታያል።', waitAction:true},
+  {tab:'stock', target:'nav-sell', title:'ሽያጭ', text:'«ሽያጭ»ን ይጫኑ።', clickNav:'sell'},
+  {tab:'sell', target:'customer-input', title:'የደንበኛ ስም', text:'የደንበኛውን ስም ያስገቡ።'},
+  {tab:'sell', target:'pickList', title:'ዕቃ ይምረጡ', text:'ከክምችት ያለ ዕቃ በመንካት ወደ ትዕዛዝ ይጨምሩ።', id:'pick-product', waitAction:true},
+  {tab:'sell', target:'price-field', title:'የሽያጭ ዋጋ', text:'የአንድ ጥንድ የሚሸጡበትን ዋጋ ያስገቡ። ካርቶን ብዛትንም ማስተካከል ይችላሉ።'},
+  {tab:'sell', target:'completeSale', title:'ሽያጭ ጨርስ', text:'አረንጓዴውን «ሽያጭ ጨርስ» ቁልፍ ይጫኑ። ክምችት ይቀንሳል፣ ደረሰኝ ይታያል።', waitAction:true},
+  {tab:'sell', target:'receipt', title:'ደረሰኝ', text:'ደረሰኙን ማጋራት ወይም ማያት ይችላሉ። «ተጠናቋል»ን ይጫኑና ቀጥሉ።'},
+  {tab:'history', target:'nav-history', title:'ታሪክ', text:'«ታሪክ»ን ይጫኑ።', clickNav:'history'},
+  {tab:'history', target:'historyTable', title:'የሽያጭ ዝርዝር', text:'ቀን፣ ደንበኛ፣ ኮድ፣ ካርቶን፣ ጥንዶች፣ ዋጋ፣ ጠቅላላና ትርፍ እዚህ ይታያሉ።'},
+  // The guided walkthrough ends after the History screen.
+];
+
+let idx=0;
+window._tourOn=true;
+
+function clearTarget(){
+  document.querySelectorAll('.target').forEach(el=>el.classList.remove('target'));
+}
+function findTarget(key){
+  if(!key) return null;
+  if(key==='receipt') return document.getElementById('receiptPaper');
+  let el=document.querySelector('[data-step="'+key+'"]');
+  if(el) return el;
+  return document.getElementById(key);
+}
+
+function placeCard(el){
+  // Keep the explanation card anchored in one stable position.
+  // Do not recalculate its top/bottom when the highlighted target changes.
+  const card=document.getElementById('guideCard');
+  card.style.top='calc(14px + env(safe-area-inset-top))';
+  card.style.bottom='auto';
+  card.style.maxHeight='24vh';
+}
+
+function showStep(){
+  if(idx>=steps.length){
+    finishTour();
+    return;
+  }
+  const s=steps[idx];
+  nav(s.tab);
+  /* open receipt shade if needed */
+  if(s.target==='receipt'){
+    if(document.getElementById('receiptShade').classList.contains('hidden')){
+      /* skip if no receipt */
+      idx++; showStep(); return;
+    }
+  }else{
+    closeReceipt();
+  }
+  document.getElementById('g-step').textContent='✨ የአጋዥ መመሪያ · '+(idx+1)+' / '+steps.length;
+  document.getElementById('g-progress').style.width=((idx+1)/steps.length*100)+'%';
+  document.getElementById('g-title').textContent=s.title;
+  document.getElementById('g-text').textContent=s.text;
+  document.getElementById('guideCard').classList.remove('hidden');
+  document.getElementById('guideVeil').classList.remove('hidden');
+  document.body.classList.add('guided');
+  clearTarget();
+  const el=findTarget(s.target);
+  if(el){
+    el.classList.add('target');
+    try{
+      if(s.target==='saveStock'||s.target==='completeSale'){
+        el.scrollIntoView({block:'center', behavior:'smooth'});
+      }else if(String(s.target||'').indexOf('nav-')===0){
+        /* nav already visible */
+      }else{
+        el.scrollIntoView({block:'center', behavior:'smooth'});
+      }
+    }catch(e){}
+    placeCard(el);
+  }else{
+    placeCard(null);
+  }
+}
+
+function nextStep(force){
+  const s=steps[idx];
+  if(!force && s && s.requireInput){
+    const inp=document.getElementById(s.requireInput);
+    if(inp && !(inp.value||'').trim()){
+      inp.focus();
+      toast('እባክዎ መረጃውን ያስገቡ፣ ከዚያ ቀጣይ');
+      return;
+    }
+  }
+  if(!force && s && s.waitAction){
+    toast('መጀመሪያ እርምጃውን ይጨርሱ');
+    return;
+  }
+  if(s && s.clickNav){
+    nav(s.clickNav);
+  }
+  idx++;
+  if(idx>=steps.length){ finishTour(); return; }
+  showStep();
+}
+
+function skipTour(){
+  window._tourOn=false;
+  document.getElementById('guideCard').classList.add('hidden');
+  document.getElementById('guideVeil').classList.add('hidden');
+  clearTarget();
+  document.body.classList.remove('guided');
+  toast('መመሪያው ተዘለለ — በነፃ ይሞክሩ');
+}
+function finishTour(){
+  window._tourOn=false;
+  clearTarget();
+  document.getElementById('guideVeil').classList.add('hidden');
+  const card=document.getElementById('guideCard');
+  card.classList.remove('hidden');
+  card.innerHTML=`
+    <div class="eyebrow">AGAZE · አመሰግናለሁ</div>
+    <h3>መመሪያውን ጨርሰዋል!</h3>
+    <p>አሁን በእውነተኛው Agaze Pro ክምችት፣ ሽያጭና ታሪክዎን መጠቀም ይችላሉ። ይህ ገጽ የሙከራ ብቻ ነው።</p>
+    <div class="g-actions">
+      <button type="button" class="skip" onclick="skipTour()">ዝጋ</button>
+      <button type="button" class="next" onclick="restartTour()">እንደገና ጀምር</button>
+    </div>`;
+  document.body.classList.remove('guided');
+}
+function restartTour(){
+  DEMO.products=[]; DEMO.sales=[]; cart=[];
+  clearPhoto();
+  ['p-code','p-cartons','p-ppc','p-cost','s-customer'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+  renderStock(); renderCart(); renderHistory(); refreshHome();
+  closeReceipt();
+  idx=0; window._tourOn=true;
+  document.getElementById('guideCard').innerHTML=`
+    <div class="eyebrow" id="g-step">✨ የአጋዥ መመሪያ</div>
+    <div class="progress"><span id="g-progress" style="width:0%"></span></div>
+    <h3 id="g-title">ርዕስ</h3>
+    <p id="g-text">መግለጫ</p>
+    <div class="g-actions">
+      <button type="button" class="skip" onclick="skipTour()">ዝለል</button>
+      <button type="button" class="next" id="g-next" onclick="nextStep()">ቀጣይ</button>
+    </div>`;
+  showStep();
+}
+
+/* Nav buttons during tour: if step asks for that tab, advance */
+document.querySelectorAll('nav.bottom button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    if(!window._tourOn) return;
+    const s=steps[idx];
+    if(s && s.clickNav && btn.dataset.v===s.clickNav){
+      setTimeout(()=>nextStep(true), 200);
+    }
+  });
+});
+
+refreshHome();
+renderStock();
+renderHistory();
+showStep();
+</script>
+</body>
+</html>
